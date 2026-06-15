@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FAQs — Imperial Motor House</title>
+<!-- Website Tab Image (Favicon) -->
+  <link rel="icon" type="image/png" href="logo 2.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--surface:#131313;--border:#222222;--mid:#2a2a2a;--accent:#c0392b;--silver:#a8a8a8;--white:#f0eeeb;--font-display:'Bebas Neue',sans-serif;--font-serif:'Cormorant Garamond',serif;--font-body:'Barlow',sans-serif;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:var(--font-body);font-weight:300;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--accent);}
+
+/* ─── NAV Framework ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-left { 
+      display: flex; 
+      align-items: center; 
+      gap: 32px; 
+      position: relative; /* Context anchor for the dropdown position */
+    }
+    
+    /* Interactive Hamburger Icon Engine */
+    .nav-hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; z-index: 210; }
+    .nav-hamburger span { display: block; width: 22px; height: 1px; background: var(--white); transition: transform 0.25s ease, opacity 0.25s ease, background 0.2s; }
+    .nav-hamburger:hover span { background: var(--accent); }
+    
+    /* Hamburger transforms into an 'X' state when menu panel is active */
+    .nav-hamburger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .nav-search { display: flex; align-items: center; gap: 8px; color: var(--silver); font-size: 13px; letter-spacing: .08em; cursor: pointer; }
+    
+    .nav-logo { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-size: 22px; letter-spacing: .18em; color: var(--white); }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-right { display: flex; align-items: center; gap: 28px; }
+    .nav-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .2s; }
+    .nav-icon:hover { border-color: var(--accent); }
+    
+    .nav-cta {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--white);
+      transition: all .25s;
+    }
+    .nav-cta:hover { background: transparent; color: var(--white); border-color: var(--white); }
+
+    /* ─── DROPDOWN WINDOW ELEMENT MATRIX ─────────────────── */
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 0;
+      width: 260px;
+      background: #111111;
+      border: 1px solid var(--border);
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+      
+      /* Smooth hidden -> visible transition properties */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+
+    .nav-dropdown.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding: 14px 28px;
+      transition: all 0.2s ease;
+      border-left: 0 solid var(--accent);
+    }
+
+    .dropdown-item:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.02);
+      padding-left: 34px;
+      border-left: 3px solid var(--accent);
+    }
+/* PAGE HERO */
+.page-hero{margin-top:64px;position:relative;padding:100px 64px 80px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(192,57,43,.18) 0%,transparent 65%),radial-gradient(ellipse 60% 40% at 20% 20%,rgba(80,80,90,.25) 0%,transparent 55%),linear-gradient(160deg,#111 0%,#0a0a0a 50%,#0d0c0c 100%);animation:heroShift 10s ease-in-out infinite alternate;}
+.hero-bg::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;}
+@keyframes heroShift{0%{filter:brightness(1);}100%{filter:brightness(1.08);}}
+.hero-eyebrow{position:relative;z-index:2;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;opacity:0;animation:fadeUp .8s .2s forwards;}
+.hero-title{position:relative;z-index:2;font-family:var(--font-display);font-size:clamp(48px,7vw,96px);letter-spacing:.06em;line-height:.95;opacity:0;animation:fadeUp .9s .4s forwards;}
+.hero-title span{color:var(--accent);}
+.hero-sub{position:relative;z-index:2;font-family:var(--font-serif);font-style:italic;font-size:clamp(15px,1.8vw,20px);color:var(--silver);margin-top:16px;max-width:560px;line-height:1.7;opacity:0;animation:fadeUp .9s .6s forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:baseline;justify-content:space-between;padding:64px 64px 32px;}
+.section-title{font-family:var(--font-display);font-size:clamp(28px,4vw,48px);letter-spacing:.08em;}
+.section-title span{color:var(--accent);}
+.section-link{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .2s,border-color .2s;}
+.section-link:hover{color:var(--accent);border-color:var(--accent);}
+
+/* FAQ FILTERS */
+.faq-wrap{padding:0 64px 80px;}
+.faq-cats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+.faq-cat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 20px;border:1px solid var(--border);color:var(--silver);cursor:pointer;transition:all .2s;background:transparent;font-family:var(--font-body);}
+.faq-cat.active,.faq-cat:hover{border-color:var(--accent);color:var(--white);background:rgba(192,57,43,.1);}
+
+/* FAQ GRID */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.faq-item{background:var(--surface);border:1px solid var(--border);overflow:hidden;transition:border-color .3s;}
+.faq-item.open{border-color:var(--accent);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:26px 30px;cursor:pointer;gap:20px;}
+.faq-q-text{font-size:14px;font-weight:400;letter-spacing:.04em;line-height:1.5;}
+.faq-icon{width:28px;height:28px;flex-shrink:0;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .3s;color:var(--silver);}
+.faq-item.open .faq-icon{background:var(--accent);border-color:var(--accent);transform:rotate(45deg);color:var(--white);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a-inner{padding:0 30px 26px;padding-top:0;border-top:1px solid var(--border);padding-top:18px;font-size:13px;color:var(--silver);line-height:1.85;letter-spacing:.04em;}
+
+/* STILL HAVE QUESTIONS */
+.faq-still{margin-top:2px;background:var(--surface);border:1px solid var(--border);padding:48px 56px;display:flex;justify-content:space-between;align-items:center;gap:32px;position:relative;overflow:hidden;}
+.faq-still::before{content:'"';position:absolute;top:-20px;left:20px;font-family:var(--font-serif);font-size:180px;color:var(--accent);opacity:.07;line-height:1;}
+.faq-still-title{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);letter-spacing:.08em;}
+.faq-still-title span{color:var(--accent);}
+.faq-still-sub{font-family:var(--font-serif);font-style:italic;color:var(--silver);margin-top:8px;font-size:16px;}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:14px 32px;cursor:pointer;border:none;font-family:var(--font-body);display:inline-block;}
+.btn-primary{background:var(--accent);color:var(--white);}
+.btn-primary:hover{background:#a93226;}
+.btn-outline{background:transparent;border:1px solid var(--silver);color:var(--silver);}
+.btn-outline:hover{border-color:var(--accent);color:var(--white);background:var(--accent);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);background:#080808;padding:60px 64px 36px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-brand-name{font-family:var(--font-display);font-size:28px;letter-spacing:.14em;margin-bottom:12px;}
+.footer-brand-name span{color:var(--accent);}
+.footer-brand-tagline{font-family:var(--font-serif);font-style:italic;color:var(--silver);font-size:14px;line-height:1.7;max-width:260px;}
+.footer-socials{display:flex;gap:12px;margin-top:24px;}
+.footer-social{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--silver);cursor:pointer;transition:all .2s;font-family:var(--font-display);letter-spacing:.05em;}
+.footer-social:hover{border-color:var(--accent);color:var(--accent);}
+.footer-col-title{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col ul li a{font-size:13px;color:var(--silver);letter-spacing:.04em;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--white);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between;}
+.footer-copy{font-size:11px;color:#444;letter-spacing:.08em;}
+.footer-legal{display:flex;gap:24px;}
+.footer-legal a{font-size:11px;color:#444;letter-spacing:.08em;transition:color .2s;}
+.footer-legal a:hover{color:var(--silver);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){nav{padding:0 24px;}.page-hero{padding:80px 24px 60px;}.section-header{padding:48px 24px 24px;}.faq-wrap{padding:0 24px 60px;}.faq-grid{grid-template-columns:1fr;}footer{padding:48px 24px 28px;}.footer-top{grid-template-columns:1fr 1fr;}.faq-still{flex-direction:column;padding:32px 28px;}}
+@media(max-width:560px){.footer-top{grid-template-columns:1fr;}.nav-logo{font-size:17px;}}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-left">
+      <!-- Interactive Hamburger Trigger -->
+      <div class="nav-hamburger" onclick="toggleDropdown(event)">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        Search
+      </div>
+
+      <!-- Live Dropdown Portal Panel -->
+      <div class="nav-dropdown" id="globalNavDropdown">
+        <a href="index.html" class="dropdown-item">Home</a>
+        <a href="inventory.html" class="dropdown-item">Inventory</a>
+        <a href="compare.html" class="dropdown-item">Comparing Vehicles</a>
+        <a href="financing.html" class="dropdown-item">Financing Matrix</a>
+        <a href="booking.html" class="dropdown-item">Book a Test Drive</a>
+        <a href="about.html" class="dropdown-item">About Us</a>
+        <a href="faqs.html" class="dropdown-item">FAQs</a>
+      </div>
+    </div>
+  <a href="index.html" class="nav-logo">IMPERIAL<span>.</span>MOTOR</a>
+  <div class="nav-right">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+    <a href="booking.html" class="nav-cta">Book a Viewing</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">Help Centre</p>
+  <h1 class="hero-title">Frequently Asked<br><span>Questions</span></h1>
+  <p class="hero-sub">Everything you need to know about buying, financing, and owning through Imperial Motor House.</p>
+</div>
+
+<div class="section-header reveal">
+  <h2 class="section-title">Your <span>Questions</span></h2>
+  <a href="contact.html" class="section-link">Contact Us Directly</a>
+</div>
+
+<div class="faq-wrap">
+  <div class="faq-cats reveal">
+    <button class="faq-cat active" onclick="filterFaq('all',this)">All</button>
+    <button class="faq-cat" onclick="filterFaq('buying',this)">Buying</button>
+    <button class="faq-cat" onclick="filterFaq('finance',this)">Finance</button>
+    <button class="faq-cat" onclick="filterFaq('test-drive',this)">Test Drives</button>
+    <button class="faq-cat" onclick="filterFaq('delivery',this)">Delivery</button>
+    <button class="faq-cat" onclick="filterFaq('after-sales',this)">After-Sales</button>
+  </div>
+
+  <div class="faq-grid" id="faqGrid">
+    <div class="faq-item reveal" data-cat="buying">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How do I purchase a vehicle from Imperial Motor House?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Browse our inventory online or visit the showroom. Once you've selected a vehicle, our team will guide you through a personalised purchase process — including finance options, part-exchange valuations, and delivery arrangements. A refundable £500 reservation deposit secures the vehicle for 7 days.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="buying">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Are all vehicles inspected before sale?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Every vehicle undergoes a rigorous 120-point inspection by our certified technicians. Full service history, HPI checks, and provenance documentation are included. Manufacturer warranties are honoured and extended warranty packages are available at point of purchase.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="finance">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What finance options are available?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">We offer Hire Purchase (HP), Personal Contract Purchase (PCP), and Personal Lease (PCH) through our panel of premium finance partners. Use our finance calculator on the Financing page for an indicative monthly payment with no impact on your credit score.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="finance">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Can I part-exchange my current vehicle?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes. Submit your vehicle details online or bring it to the showroom for a same-day valuation. We purchase all makes and models. The part-exchange value is deducted directly from your new vehicle price or settled in cash.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="test-drive">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How do I book a test drive?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Visit our Booking page to select your preferred vehicle, date, and time slot. You'll need a valid driving licence and proof of identity. Extended home test drives are available for select models — contact our team for details.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="test-drive">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Is there a minimum age for a test drive?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">You must be at least 21 years old and have held a full driving licence for a minimum of 12 months. For high-performance vehicles over 500 bhp, the minimum age is 25. All test drives are fully insured through our showroom policy.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="delivery">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Do you offer nationwide delivery?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">We deliver to any mainland UK address via enclosed transporter. International delivery is available to most European destinations. White-glove home delivery — including a full handover and demonstration — is available for all vehicles.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="delivery">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How long does delivery take?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Delivery is typically arranged within 3–7 working days after all paperwork and finance is confirmed. Collection from our showroom can be arranged same-day in most cases. A dedicated handover specialist will prepare your vehicle and brief you on all features.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="after-sales">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What warranty comes with my vehicle?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">All vehicles come with a minimum 12-month comprehensive warranty. Manufacturer warranties are transferred where valid. Extended warranty packages of up to 3 years are available at purchase. Our aftersales team is available Monday to Saturday for support.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="after-sales">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Do you offer servicing and maintenance?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Our approved service centre handles all makes using manufacturer-approved parts and diagnostics. Annual service plans, MOT packages, and full detailing are available. Collection and delivery for servicing can be arranged within the Greater London area.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="buying">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Can I reserve a vehicle online?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes — a fully refundable £500 reservation fee holds any vehicle for up to 7 days while you arrange finance, test drive, or travel to the showroom. If you decide not to proceed, the deposit is returned in full within 3 business days.</div></div>
+    </div>
+    <div class="faq-item reveal" data-cat="finance">
+      <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Will applying for finance affect my credit score?</span><div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Our initial quote uses a soft credit search, leaving no footprint on your credit file. A formal application uses a hard search, which you authorise separately. We work with multiple lenders to find you the best rate before any hard search is conducted.</div></div>
+    </div>
+  </div>
+
+  <div class="faq-still reveal">
+    <div>
+      <div class="faq-still-title">Still Have <span>Questions?</span></div>
+      <p class="faq-still-sub">Our team is available Monday to Saturday, 9am – 6pm.</p>
+    </div>
+    <div class="btn-row">
+      <a href="contact.html" class="btn btn-primary">Contact Us</a>
+      <a href="booking.html" class="btn btn-outline">Book a Visit</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">IMPERIAL<span>.</span>MOTOR</div>
+      <p class="footer-brand-tagline">A curated selection of the world's finest automobiles. Where precision meets prestige.</p>
+      <div class="footer-socials"><div class="footer-social">IG</div><div class="footer-social">FB</div><div class="footer-social">YT</div><div class="footer-social">X</div></div>
+    </div>
+    <div class="footer-col"><p class="footer-col-title">Inventory</p><ul><li><a href="inventory.html">All Vehicles</a></li><li><a href="inventory.html">New Arrivals</a></li><li><a href="inventory.html">Classic Cars</a></li><li><a href="inventory.html">Electric</a></li></ul></div>
+    <div class="footer-col"><p class="footer-col-title">Services</p><ul><li><a href="financing.html">Financing</a></li><li><a href="booking.html">Test Drives</a></li><li><a href="compare.html">Compare Cars</a></li></ul></div>
+    <div class="footer-col"><p class="footer-col-title">Company</p><ul><li><a href="about.html">About Us</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Imperial Motor House Ltd. All rights reserved.</p>
+    <div class="footer-legal"><a href="terms.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="terms.html">Cookie Policy</a></div>
+  </div>
+</footer>
+
+<script>
+/* Dropdown UI Menu Toggle Component Functionality */
+    function toggleDropdown(event) {
+      event.stopPropagation();
+      const dropdown = document.getElementById('globalNavDropdown');
+      const hamburger = event.currentTarget;
+      
+      dropdown.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    }
+
+    // Global document trigger to auto-close menu if a user clicks outside bounds
+    window.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('globalNavDropdown');
+      const hamburger = document.querySelector('.nav-hamburger');
+      
+      if (dropdown && dropdown.classList.contains('active')) {
+        if (!dropdown.contains(event.target)) {
+          dropdown.classList.remove('active');
+          if (hamburger) hamburger.classList.remove('active');
+        }
+      }
+    });
+
+function toggleMenu(){}
+function toggleFaq(q){const item=q.parentElement;const wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');}
+function filterFaq(cat,btn){document.querySelectorAll('.faq-cat').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.faq-item').forEach(item=>{item.style.display=(cat==='all'||item.dataset.cat===cat)?'':'none';});}
+const obs=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body></html>

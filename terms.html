@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Terms & Conditions — Imperial Motor House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── TOKENS & RESET ─────────────────────────────────── */
+    :root {
+      --bg:        #0a0a0a;
+      --surface:   #131313;
+      --border:    #222222;
+      --mid:       #2a2a2a;
+      --accent:    #c0392b;       
+      --silver:    #a8a8a8;
+      --white:     #f0eeeb;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif:   'Cormorant Garamond', serif;
+      --font-body:    'Barlow', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── SCROLLBAR ───────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+    /* ─── NAV Framework ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-left { 
+      display: flex; 
+      align-items: center; 
+      gap: 32px; 
+      position: relative; 
+    }
+    
+    .nav-hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; z-index: 210; }
+    .nav-hamburger span { display: block; width: 22px; height: 1px; background: var(--white); transition: transform 0.25s ease, opacity 0.25s ease, background 0.2s; }
+    .nav-hamburger:hover span { background: var(--accent); }
+    
+    .nav-hamburger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .nav-search { display: flex; align-items: center; gap: 8px; color: var(--silver); font-size: 13px; letter-spacing: .08em; cursor: pointer; }
+    
+    .nav-logo { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-size: 22px; letter-spacing: .18em; color: var(--white); }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-right { display: flex; align-items: center; gap: 28px; }
+    .nav-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .2s; }
+    .nav-icon:hover { border-color: var(--accent); }
+    
+    .nav-cta {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--white);
+      transition: all .25s;
+    }
+    .nav-cta:hover { background: transparent; color: var(--white); border-color: var(--white); }
+
+    /* ─── DROPDOWN MENU MATRIX ───────────────────────────── */
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 0;
+      width: 260px;
+      background: #111111;
+      border: 1px solid var(--border);
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+
+    .nav-dropdown.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding: 14px 28px;
+      transition: all 0.2s ease;
+      border-left: 0 solid var(--accent);
+    }
+
+    .dropdown-item:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.02);
+      padding-left: 34px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /* ─── PAGE HERO ───────────────────────────────────────── */
+    .page-hero {
+      margin-top: 64px;
+      padding: 120px 24px 60px;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .page-hero-eyebrow { font-size: 11px; letter-spacing: .35em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .page-hero-title { font-family: var(--font-display); font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: .04em; margin-bottom: 24px; }
+    .page-hero-sub { font-family: var(--font-serif); font-size: clamp(15px, 1.8vw, 20px); font-style: italic; color: var(--silver); max-width: 700px; margin: 0 auto; line-height: 1.6; }
+
+    /* ─── TERMS LAYOUT ───────────────────────────────────── */
+    .terms-layout { 
+      display: grid; 
+      grid-template-columns: 260px 1fr; 
+      gap: 80px; 
+      padding: 80px 64px 100px; 
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* STICKY NAV */
+    .terms-nav { align-self: start; position: sticky; top: 104px; }
+    .terms-nav-inner { background: var(--surface); border: 1px solid var(--border); padding: 28px 24px; }
+    .terms-nav-title { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; font-weight: 500; }
+    
+    .terms-nav ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .terms-nav ul li a { display: block; font-size: 12px; color: var(--silver); letter-spacing: .06em; padding: 8px 12px; border-left: 2px solid transparent; transition: all .2s; }
+    .terms-nav ul li a:hover, .terms-nav ul li a.active { color: var(--white); border-left-color: var(--accent); background: rgba(192,57,43,.06); }
+    
+    .terms-updated { margin-top: 20px; padding: 14px; background: rgba(192,57,43,.08); border: 1px solid rgba(192,57,43,.2); font-size: 11px; color: var(--silver); letter-spacing: .06em; line-height: 1.6; }
+
+    /* CONTENT */
+    .terms-content { max-width: 760px; }
+    .terms-section { margin-bottom: 56px; scroll-margin-top: 104px; }
+    .terms-section-num { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; font-weight: 500; }
+    .terms-section h2 { font-family: var(--font-display); font-size: 32px; letter-spacing: .08em; margin-bottom: 20px; text-transform: uppercase; }
+    .terms-section p { font-size: 13px; color: var(--silver); line-height: 1.9; letter-spacing: .04em; margin-bottom: 16px; }
+    
+    .terms-section ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; padding-left: 0; }
+    .terms-section ul li { font-size: 13px; color: var(--silver); line-height: 1.8; letter-spacing: .04em; padding-left: 20px; position: relative; }
+    .terms-section ul li::before { content: ''; position: absolute; left: 0; top: 9px; width: 6px; height: 1px; background: var(--accent); }
+    .terms-section strong { color: var(--white); font-weight: 400; }
+    
+    .terms-divider { height: 1px; background: var(--border); margin-bottom: 56px; }
+    
+    .terms-highlight { background: var(--surface); border-left: 3px solid var(--accent); padding: 20px 24px; margin: 24px 0; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .terms-highlight p { margin-bottom: 0; font-style: italic; font-family: var(--font-serif); font-size: 15px; color: var(--silver); }
+    
+    .terms-table { width: 100%; border-collapse: collapse; margin: 24px 0 24px; border: 1px solid var(--border); }
+    .terms-table th { background: var(--surface); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-weight: 500; }
+    .terms-table td { font-size: 12px; color: var(--silver); padding: 14px 16px; border-bottom: 1px solid var(--border); letter-spacing: .04em; line-height: 1.6; }
+    .terms-table tr:last-child td { border-bottom: none; }
+    .terms-table tr { background: #0c0c0c; transition: background 0.2s; }
+    .terms-table tr:hover { background: var(--surface); }
+
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer { border-top: 1px solid var(--border); background: #080808; padding: 60px 64px 36px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand-name { font-family: var(--font-display); font-size: 28px; letter-spacing: .14em; margin-bottom: 12px; }
+    .footer-brand-name span { color: var(--accent); }
+    .footer-brand-tagline { font-family: var(--font-serif); font-style: italic; color: var(--silver); font-size: 14px; line-height: 1.7; max-width: 260px; }
+    .footer-socials { display: flex; gap: 12px; margin-top: 24px; }
+    .footer-social { width: 34px; height: 34px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--silver); cursor: pointer; transition: all .2s; font-family: var(--font-display); letter-spacing: .05em; }
+    .footer-social:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-col-title { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 13px; color: var(--silver); letter-spacing: .04em; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-copy { font-size: 11px; color: #444; letter-spacing: .08em; }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 11px; color: #444; letter-spacing: .08em; transition: color .2s; }
+    .footer-legal a:hover { color: var(--silver); }
+
+    /* ─── RESPONSIVE OVERRIDES ────────────────────────────── */
+    @media(max-width: 1100px) {
+      nav { padding: 0 24px; }
+      .terms-layout { grid-template-columns: 1fr; gap: 48px; padding: 40px 24px; }
+      .terms-nav { position: static; }
+      footer { padding: 48px 24px 28px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width: 600px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .nav-logo { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV HEADER ──────────────────────────────────────── -->
+  <nav>
+    <div class="nav-left">
+      <div class="nav-hamburger" onclick="toggleDropdown(event)">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        Search
+      </div>
+
+      <!-- Live Dropdown Portal Panel -->
+      <div class="nav-dropdown" id="globalNavDropdown">
+        <a href="index.html" class="dropdown-item">Home</a>
+        <a href="inventory.html" class="dropdown-item">Inventory</a>
+        <a href="compare.html" class="dropdown-item">Comparing Vehicles</a>
+        <a href="financing.html" class="dropdown-item">Financing Matrix</a>
+        <a href="booking.html" class="dropdown-item">Book a Test Drive</a>
+        <a href="about.html" class="dropdown-item">About Us</a>
+        <a href="faqs.html" class="dropdown-item">FAQs</a>
+      </div>
+    </div>
+
+    <a href="index.html" class="nav-logo">IMPERIAL<span>.</span>MOTOR</a>
+
+    <div class="nav-right">
+      <div class="nav-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div class="nav-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.5">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <a href="booking.html" class="nav-cta">Book a Viewing</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ────────────────────────────────────────────── -->
+  <div class="page-hero">
+    <p class="page-hero-eyebrow">Legal</p>
+    <h1 class="page-hero-title">Terms &amp;<br><span style="color:var(--accent)">Conditions</span></h1>
+    <p class="page-hero-sub">Please read these terms carefully before using our services or purchasing a vehicle.</p>
+  </div>
+
+  <!-- ── TERMS STRUCTURE SECTION ─────────────────────────── -->
+  <div class="terms-layout">
+    <!-- STICKY SIDEBAR NAVIGATION -->
+    <aside class="terms-nav fade-up">
+      <div class="terms-nav-inner">
+        <p class="terms-nav-title">Contents</p>
+        <ul>
+          <li><a href="#s1">1. About Us</a></li>
+          <li><a href="#s2">2. Use of Website</a></li>
+          <li><a href="#s3">3. Vehicle Sales</a></li>
+          <li><a href="#s4">4. Pricing & Payment</a></li>
+          <li><a href="#s5">5. Finance</a></li>
+          <li><a href="#s6">6. Test Drives</a></li>
+          <li><a href="#s7">7. Returns & Cancellations</a></li>
+          <li><a href="#s8">8. Warranties</a></li>
+          <li><a href="#s9">9. Privacy & Data</a></li>
+          <li><a href="#s10">10. Liability</a></li>
+          <li><a href="#s11">11. Governing Law</a></li>
+          <li><a href="#s12">12. Contact</a></li>
+        </ul>
+        <div class="terms-updated">
+          <strong style="color:var(--white);">Last updated</strong><br>
+          1 June 2026<br><br>
+          Version 4.2
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN LEGAL TEXT MATRIX -->
+    <div class="terms-content fade-up">
+
+      <div class="terms-section" id="s1">
+        <div class="terms-section-num">Section 01</div>
+        <h2>About Us</h2>
+        <p><strong>Imperial Motor House Ltd</strong> ("we", "us", "our") is a company registered in England and Wales. Registered number: 07234891. Registered office: 14 Mayfair Lane, London, W1K 4PQ.</p>
+        <p>We are authorised and regulated by the Financial Conduct Authority (FCA) as a credit broker (FCA No. 783421). We are not a lender. Finance is provided by third-party lenders subject to status and credit assessment.</p>
+        <p>These Terms and Conditions govern your use of our website at imperialmotor.co.uk and your purchase of any vehicle or service from us.</p>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s2">
+        <div class="terms-section-num">Section 02</div>
+        <h2>Use of Website</h2>
+        <p>By accessing our website, you agree to comply with these terms. You must not use the website in any way that is unlawful, harmful, or in breach of any applicable regulations.</p>
+        <ul>
+          <li>You may not reproduce, distribute, or commercially exploit any content from this website without our prior written consent.</li>
+          <li>All inventory listings, images, and pricing are for informational purposes and do not constitute an offer to sell.</li>
+          <li>We reserve the right to withdraw any vehicle from sale at any time prior to a binding contract being formed.</li>
+          <li>Website availability is not guaranteed. We accept no liability for interruptions to access or errors in content.</li>
+          <li>You are responsible for ensuring your access to our website complies with all laws applicable in your jurisdiction.</li>
+        </ul>
+        <div class="terms-highlight"><p>"The content on this website is provided for general information only. It is not intended to amount to advice on which you should rely."</p></div>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s3">
+        <div class="terms-section-num">Section 03</div>
+        <h2>Vehicle Sales</h2>
+        <p>A binding contract for the sale of a vehicle is only formed when we have accepted your order in writing and received the agreed deposit or full payment. All vehicles are sold subject to availability.</p>
+        <p><strong>Vehicle descriptions:</strong> We take reasonable care to ensure accuracy, but minor variations may exist between listed specifications and the actual vehicle. Any such variation will be disclosed to you before you commit to purchase.</p>
+        <ul>
+          <li>All vehicles are sold with a full HPI check confirming they are free from finance, theft markers, or write-off history.</li>
+          <li>Service history and provenance documentation is provided with every vehicle.</li>
+          <li>Mileage figures stated are at the time of listing and may change marginally before handover.</li>
+          <li>Optional extras and accessories listed are subject to verification at point of purchase.</li>
+          <li>We reserve the right to refuse a sale at our sole discretion.</li>
+        </ul>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s4">
+        <div class="terms-section-num">Section 04</div>
+        <h2>Pricing &amp; Payment</h2>
+        <p>All prices are displayed in British Pounds Sterling (£) and include VAT at the prevailing rate unless otherwise stated.</p>
+        <table class="terms-table">
+          <thead><tr><th>Payment Method</th><th>Details</th><th>Processing Time</th></tr></thead>
+          <tbody>
+            <tr><td>Bank Transfer (BACS/CHAPS)</td><td>Preferred for full vehicle payments</td><td>Same day (CHAPS) / 1–2 days (BACS)</td></tr>
+            <tr><td>Debit Card</td><td>Up to £10,000 per transaction</td><td>Immediate</td></tr>
+            <tr><td>Credit Card</td><td>Up to £5,000 (1.5% surcharge applies)</td><td>Immediate</td></tr>
+            <tr><td>Finance Agreement</td><td>Subject to approval — see Section 5</td><td>1–3 working days</td></tr>
+            <tr><td>Cryptocurrency</td><td>Bitcoin, Ethereum accepted by arrangement</td><td>Subject to confirmation</td></tr>
+          </tbody>
+        </table>
+        <p>A <strong>reservation deposit of £500</strong> is fully refundable within 7 days if you choose not to proceed. After 7 days, the deposit is non-refundable unless the vehicle is materially misrepresented.</p>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s5">
+        <div class="terms-section-num">Section 05</div>
+        <h2>Finance</h2>
+        <p>Imperial Motor House acts as a credit broker and introduces customers to a panel of FCA-authorised lenders. We may receive a commission from lenders, which does not affect the interest rate offered to you.</p>
+        <ul>
+          <li>Finance is subject to status, credit assessment, and the lender's terms and conditions.</li>
+          <li>Representative APR figures shown are for illustration only. Your actual rate may differ.</li>
+          <li>You have the right to withdraw from a regulated finance agreement within 14 days of signing without penalty.</li>
+          <li>Failure to maintain repayments may result in the vehicle being repossessed and may affect your credit rating.</li>
+          <li>All finance agreements are regulated by the Consumer Credit Act 1974 and the FCA's Consumer Duty.</li>
+        </ul>
+        <div class="terms-highlight"><p>"Imperial Motor House Ltd is authorised and regulated by the Financial Conduct Authority (FRN 783421). Finance provided subject to status. 18+ only."</p></div>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s6">
+        <div class="terms-section-num">Section 06</div>
+        <h2>Test Drives</h2>
+        <p>Test drives are subject to the following conditions without exception:</p>
+        <ul>
+          <li>You must hold a full, valid driving licence issued in the UK, EU, or other approved jurisdiction.</li>
+          <li>You must be a minimum of 21 years old (25 for vehicles producing over 500 bhp).</li>
+          <li>You must have held your licence for at least 12 months.</li>
+          <li>You must not have more than 6 penalty points on your licence (or equivalent overseas disqualification).</li>
+          <li>You must present your original driving licence and proof of identity (passport or photo ID) at the showroom.</li>
+          <li>All test drives are conducted on routes pre-approved by Imperial Motor House.</li>
+          <li>You are liable for any damage caused to the vehicle during the test drive beyond fair wear and tear. An excess may apply.</li>
+        </ul>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s7">
+        <div class="terms-section-num">Section 07</div>
+        <h2>Returns &amp; Cancellations</h2>
+        <p>Your statutory rights are not affected by these terms. For vehicles purchased online (distance selling), the following applies under the Consumer Contracts Regulations 2013:</p>
+        <ul>
+          <li>You have a 14-day right to cancel from the date of delivery without giving any reason.</li>
+          <li>You must notify us in writing within this period. The vehicle must be returned in the same condition as delivered.</li>
+          <li>Return delivery costs are your responsibility unless the vehicle is faulty or misdescribed.</li>
+          <li>Refunds will be processed within 14 days of us receiving the returned vehicle.</li>
+          <li>Vehicles purchased in person at the showroom are not subject to the distance selling right of return, unless faulty.</li>
+        </ul>
+        <p>For vehicles purchased in-showroom, our goodwill policy offers a 7-day exchange on vehicles below £150,000 at our discretion.</p>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s8">
+        <div class="terms-section-num">Section 08</div>
+        <h2>Warranties</h2>
+        <p>All vehicles are sold with a minimum <strong>12-month comprehensive warranty</strong> covering mechanical and electrical components. Extended warranty packages (up to 36 months) are available at purchase.</p>
+        <ul>
+          <li>Manufacturer warranties are transferred where still valid and honoured by the relevant manufacturer network.</li>
+          <li>Warranty claims must be reported to us within 30 days of discovery of the defect.</li>
+          <li>The warranty does not cover wear items (tyres, brakes, clutch), cosmetic damage, or damage caused by misuse or modification.</li>
+          <li>Warranty work must be carried out by an Imperial Motor House approved technician or manufacturer dealer.</li>
+          <li>This warranty is in addition to, and does not affect, your statutory rights under the Consumer Rights Act 2015.</li>
+        </ul>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s9">
+        <div class="terms-section-num">Section 09</div>
+        <h2>Privacy &amp; Data</h2>
+        <p>We take your privacy seriously. Our full Privacy Policy is available on request and at imperialmotor.co.uk/privacy. Key points:</p>
+        <ul>
+          <li>We collect personal data only as necessary to provide our services and comply with legal obligations.</li>
+          <li>We do not sell your personal data to third parties.</li>
+          <li>We share data with finance partners, where necessary, with your explicit consent.</li>
+          <li>You have the right to access, correct, or delete your personal data at any time.</li>
+          <li>We use cookies on our website. You may manage your cookie preferences at any time.</li>
+          <li>Data is stored securely within the UK/EEA in compliance with UK GDPR.</li>
+        </ul>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s10">
+        <div class="terms-section-num">Section 10</div>
+        <h2>Limitation of Liability</h2>
+        <p>To the fullest extent permitted by law, Imperial Motor House excludes liability for:</p>
+        <ul>
+          <li>Indirect or consequential losses arising from your use of our website or services.</li>
+          <li>Loss of profit, revenue, data, or business opportunity.</li>
+          <li>Any inaccuracies in vehicle listings that are corrected before a binding contract is formed.</li>
+          <li>Interruption to website access or data loss due to technical failure.</li>
+        </ul>
+        <p>Nothing in these terms excludes or limits our liability for <strong>death or personal injury</strong> caused by our negligence, fraud, or any other liability that cannot be excluded by law.</p>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s11">
+        <div class="terms-section-num">Section 11</div>
+        <h2>Governing Law</h2>
+        <p>These terms are governed by and construed in accordance with the laws of <strong>England and Wales</strong>. Any disputes arising from these terms or your use of our services shall be subject to the exclusive jurisdiction of the courts of England and Wales.</p>
+        <p> We will attempt to resolve any disputes informally in the first instance. If a dispute cannot be resolved, we are registered with The Motor Ombudsman (CTSI approved code) as an alternative dispute resolution provider.</p>
+      </div>
+      <div class="terms-divider"></div>
+
+      <div class="terms-section" id="s12">
+        <div class="terms-section-num">Section 12</div>
+        <h2>Contact Us</h2>
+        <p>For any questions relating to these terms, please contact our legal team:</p>
+        <ul>
+          <li><strong>Post:</strong> Legal Department, Imperial Motor House Ltd, 14 Mayfair Lane, London, W1K 4PQ</li>
+          <li><strong>Email:</strong> legal@imperialmotor.co.uk</li>
+          <li><strong>Phone:</strong> +44 (0)20 7946 0000 (Mon–Fri, 9am–5pm)</li>
+        </ul>
+        <p style="margin-top:24px;font-size:12px;color:#444;">These terms were last updated on 1 June 2026. We reserve the right to amend these terms at any time. Continued use of our services following any update constitutes acceptance of the revised terms.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── FOOTER ──────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">IMPERIAL<span>.</span>MOTOR</div>
+        <p class="footer-brand-tagline">A curated selection of the world's finest automobiles. Where precision meets prestige.</p>
+        <div class="footer-socials">
+          <div class="footer-social">IG</div>
+          <div class="footer-social">FB</div>
+          <div class="footer-social">YT</div>
+          <div class="footer-socials">X</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Inventory</p>
+        <ul>
+          <li><a href="inventory.html">All Vehicles</a></li>
+          <li><a href="compare.html">Compare</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Services</p>
+        <ul>
+          <li><a href="financing.html">Financing Matrix</a></li>
+          <li><a href="booking.html">Test Drives</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Company</p>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="terms.html">Terms Framework</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Imperial Motor House Ltd. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="terms.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS RUNTIME CORE ──────────────────────────────── -->
+  <script>
+    function toggleDropdown(event) {
+      event.stopPropagation();
+      const dropdown = document.getElementById('globalNavDropdown');
+      const hamburger = event.currentTarget;
+      
+      dropdown.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    }
+
+    window.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('globalNavDropdown');
+      const hamburger = document.querySelector('.nav-hamburger');
+      
+      if (dropdown && dropdown.classList.contains('active')) {
+        if (!dropdown.contains(event.target)) {
+          dropdown.classList.remove('active');
+          if (hamburger) hamburger.classList.remove('active');
+        }
+      }
+    });
+
+    // Highlight active nav item on scroll setup
+    const sections = document.querySelectorAll('.terms-section');
+    const navLinks = document.querySelectorAll('.terms-nav a');
+    
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => { 
+        if (window.scrollY >= s.offsetTop - 120) cur = s.id; 
+      });
+      navLinks.forEach(a => { 
+        a.classList.toggle('active', a.getAttribute('href') === '#' + cur); 
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(el => {
+        if (el.isIntersecting) el.target.classList.add('visible');
+      });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
